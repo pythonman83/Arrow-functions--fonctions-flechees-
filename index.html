@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arrow Functions JavaScript (ES6+) : syntaxe courte, return implicite, paramètres optionnels. Cours interactif avec exemples pratiques pour la formation DWWM MODE 83.">
+    <meta name="keywords" content="JavaScript, arrow functions, ES6, fat arrow, =>, fonction fléchée, DWWM, formation JavaScript, syntaxe moderne">
+    <meta name="author" content="MODE 83 - Centre de Formation Numérique">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.mode83.fr/javascript-arrow-functions-demo">
+    <meta property="og:title" content="JavaScript : Arrow Functions ES6+ - Cours Interactif">
+    <meta property="og:description" content="Maîtrisez les arrow functions JavaScript : syntaxe moderne, return implicite et cas d'usage">
+    <meta property="og:image" content="https://www.mode83.fr/images/javascript-arrow-functions-demo.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.mode83.fr/javascript-arrow-functions-demo">
+    <meta property="twitter:title" content="JavaScript : Arrow Functions ES6+ - Cours Interactif">
+    <meta property="twitter:description" content="Apprenez les arrow functions JavaScript avec des exemples concrets et interactifs">
+    <meta property="twitter:image" content="https://www.mode83.fr/images/javascript-arrow-functions-demo.jpg">
+    
+    <!-- Structured Data JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "JavaScript : Arrow Functions",
+        "description": "Cours interactif sur les arrow functions JavaScript ES6+ : syntaxe moderne, return implicite et bonnes pratiques",
+        "provider": {
+            "@type": "Organization",
+            "name": "MODE 83",
+            "url": "https://www.mode83.fr"
+        },
+        "educationalLevel": "Beginner",
+        "inLanguage": "fr-FR",
+        "courseCode": "DWWM-JS-Arrow-Functions"
+    }
+    </script>
+    
+    <link rel="canonical" href="https://www.mode83.fr/javascript-arrow-functions-demo">
+    <title>JavaScript : Arrow Functions (=>) ES6+ | MODE 83</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --text-dark: #1a202c;
+            --text-medium: #4a5568;
+            --bg-light: white;
+            --bg-gray: #f7fafc;
+            --accent-color: #667eea;
+            --arrow-color: #a259ff;
+            --classic-color: #f24e1e;
+            --implicit-color: #0acf83;
+            --param-color: #1abcfe;
+            --border-color: #e2e8f0;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-gradient-start: #1a1f3a;
+                --bg-gradient-end: #2d1b4e;
+                --text-dark: #f7fafc;
+                --text-medium: #cbd5e0;
+                --bg-light: #1e293b;
+                --bg-gray: #2d3748;
+                --border-color: #4a5568;
+            }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .demo-section {
+            background: var(--bg-light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .demo-section p {
+            font-size: 1.3rem;
+        }
+        
+        .demo-section:nth-child(1) { animation-delay: 0.1s; }
+        .demo-section:nth-child(2) { animation-delay: 0.2s; }
+        .demo-section:nth-child(3) { animation-delay: 0.3s; }
+        .demo-section:nth-child(4) { animation-delay: 0.4s; }
+        .demo-section:nth-child(5) { animation-delay: 0.5s; }
+        .demo-section:nth-child(6) { animation-delay: 0.6s; }
+        .demo-section:nth-child(7) { animation-delay: 0.7s; }
+        .demo-section:nth-child(8) { animation-delay: 0.8s; }
+        .demo-section:nth-child(9) { animation-delay: 0.9s; }
+        .demo-section:nth-child(10) { animation-delay: 1s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            h3 {
+                color: #b794f4;
+            }
+        }
+        
+        p {
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .code-line {
+            margin: 8px 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .keyword {
+            color: #c678dd;
+            font-weight: bold;
+        }
+        
+        .function-name {
+            color: #61afef;
+        }
+        
+        .variable {
+            color: #e5c07b;
+        }
+        
+        .number {
+            color: #d19a66;
+        }
+        
+        .string {
+            color: #98c379;
+        }
+        
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        
+        .arrow {
+            color: #56b6c2;
+            font-weight: bold;
+        }
+        
+        /* Comparison Cards */
+        .comparison-grid {
+            display: grid;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        @media (min-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .comparison-card {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px solid;
+            transition: all 0.3s ease;
+        }
+        
+        .comparison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .card-classic { border-color: var(--classic-color); }
+        .card-arrow { border-color: var(--arrow-color); }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-classic .card-title { color: var(--classic-color); }
+        .card-arrow .card-title { color: var(--arrow-color); }
+        
+        /* Syntax Variants */
+        .syntax-grid {
+            display: grid;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        @media (min-width: 768px) {
+            .syntax-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .syntax-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .syntax-card {
+            background: var(--bg-gray);
+            border-radius: 10px;
+            padding: 20px;
+            border: 3px solid var(--arrow-color);
+            text-align: center;
+        }
+        
+        .syntax-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--arrow-color);
+            margin-bottom: 15px;
+        }
+        
+        .syntax-example {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: white;
+            font-size: 0.95rem;
+            margin: 10px 0;
+        }
+        
+        /* Interactive Demo */
+        .interactive-demo {
+            background: var(--bg-gray);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid var(--border-color);
+        }
+        
+        .demo-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .demo-button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .btn-arrow {
+            background: var(--arrow-color);
+        }
+        
+        .btn-classic {
+            background: var(--classic-color);
+        }
+        
+        .btn-implicit {
+            background: var(--implicit-color);
+        }
+        
+        .btn-param {
+            background: var(--param-color);
+        }
+        
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .demo-output {
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            min-height: 100px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* Converter */
+        .converter {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid var(--border-color);
+        }
+        
+        .converter-arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--arrow-color);
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .visual-guide {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            color: #1a202c;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            .visual-guide {
+                background: #1e3a5f;
+                color: #e3f2fd;
+            }
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            color: #155724;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            .success-box {
+                background: #064e3b;
+                color: #d1fae5;
+            }
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            color: #856404;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            .note {
+                background: #744210;
+                color: #fef3c7;
+            }
+        }
+        
+        .interactive-hint {
+            text-align: center;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .interactive-hint {
+                animation: none;
+            }
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+        
+        tr:hover {
+            background: var(--bg-gray);
+        }
+        
+        .page-footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.95;
+        }
+        
+        .page-footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .page-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Evolution Diagram */
+        .evolution-step {
+            background: var(--bg-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid;
+            position: relative;
+        }
+        
+        .step-verbose { border-color: var(--classic-color); }
+        .step-medium { border-color: var(--param-color); }
+        .step-short { border-color: var(--implicit-color); }
+        .step-ultra { border-color: var(--arrow-color); }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .demo-section {
+                padding: 20px;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .syntax-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>➡️ JavaScript : Arrow functions</h1>
+        <p class="subtitle">Syntaxe moderne ES6+ avec =></p>
+    </header>
+    
+    <main>
+        <!-- Introduction -->
+        <section class="demo-section">
+            <h2>Qu'est-ce qu'une arrow function ?</h2>
+            
+            <p>
+                Les <strong>arrow functions</strong> (fonctions fléchées) sont une <strong>syntaxe moderne ES6+</strong> 
+                pour écrire des fonctions de manière plus <strong>concise</strong>. <br> Elles utilisent la flèche <code>=></code> 
+                (d'où leur nom).
+            </p>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="comment">// Syntaxe courte moderne</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> {</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                <div class="code-line">};</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Version ultra-courte (return implicite)</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Un seul paramètre (parenthèses optionnelles)</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">double</span> = <span class="variable">x</span> <span class="arrow">=></span> <span class="variable">x</span> * <span class="number">2</span>;</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Aucun paramètre</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">direHello</span> = () <span class="arrow">=></span> console.log(<span class="string">"Hello!"</span>);</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line">console.log(<span class="function-name">multiplier</span>(<span class="number">4</span>, <span class="number">5</span>)); <span class="comment">// 20</span></div>
+                <div class="code-line">console.log(<span class="function-name">double</span>(<span class="number">10</span>));       <span class="comment">// 20</span></div>
+                <div class="code-line"><span class="function-name">direHello</span>();                   <span class="comment">// "Hello!"</span></div>
+            </div>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card card-classic">
+                    <div class="card-title">
+                        <span>📝</span>
+                        <span>Fonction classique</span>
+                    </div>
+                    <div class="code-block" style="margin: 15px 0;">
+                        <div class="code-line"><span class="keyword">function</span> <span class="function-name">multiplier</span>(<span class="variable">a</span>, <span class="variable">b</span>) {</div>
+                        <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                        <div class="code-line">}</div>
+                    </div>
+                    <p style="color: var(--text-medium);">
+                        ✅ Syntaxe traditionnelle<br>
+                        ❌ Plus verbeuse
+                    </p>
+                </div>
+                
+                <div class="comparison-card card-arrow">
+                    <div class="card-title">
+                        <span>➡️</span>
+                        <span>Arrow function</span>
+                    </div>
+                    <div class="code-block" style="margin: 15px 0;">
+                        <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> =</div>
+                        <div class="code-line">&nbsp;&nbsp;(<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                    </div>
+                    <p style="color: var(--text-medium);">
+                        ✅ Syntaxe moderne ES6+<br>
+                        ✅ Plus concise
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Syntaxes -->
+        <section class="demo-section">
+            <h2>Les 4 Syntaxes selon les paramètres</h2>
+            
+            <p>
+                La syntaxe des arrow functions change selon le <strong>nombre de paramètres</strong>.
+            </p>
+            
+            <div class="syntax-grid">
+                <div class="syntax-card">
+                    <div class="syntax-title">Aucun paramètre</div>
+                    <div class="syntax-example">
+                        () => { ... }
+                    </div>
+                    <p style="margin-top: 15px; color: var(--text-medium); font-size: 0.9rem;">
+                        Parenthèses <strong>obligatoires</strong>
+                    </p>
+                </div>
+                
+                <div class="syntax-card">
+                    <div class="syntax-title">1 Paramètre</div>
+                    <div class="syntax-example">
+                        x => { ... }
+                    </div>
+                    <p style="margin-top: 15px; color: var(--text-medium); font-size: 0.9rem;">
+                        Parenthèses <strong>optionnelles</strong>
+                    </p>
+                </div>
+                
+                <div class="syntax-card">
+                    <div class="syntax-title">2+ Paramètres</div>
+                    <div class="syntax-example">
+                        (a, b) => { ... }
+                    </div>
+                    <p style="margin-top: 15px; color: var(--text-medium); font-size: 0.9rem;">
+                        Parenthèses <strong>obligatoires</strong>
+                    </p>
+                </div>
+                
+                <div class="syntax-card">
+                    <div class="syntax-title">Return implicite</div>
+                    <div class="syntax-example">
+                        (a, b) => a + b
+                    </div>
+                    <p style="margin-top: 15px; color: var(--text-medium); font-size: 0.9rem;">
+                        Sans <code>{ }</code> ni <code>return</code>
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Return Explicite vs Implicite -->
+        <section class="demo-section">
+            <h2>Return explicite vs implicite</h2>
+            
+            <p>
+                Les arrow functions ont deux formes : avec ou sans <code>return</code> explicite.
+            </p>
+            
+            <h3>Return explicite (avec accolades)</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="comment">// Avec accolades { } → return OBLIGATOIRE</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> {</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">a</span> * <span class="variable">b</span>; <span class="comment">// return nécessaire</span></div>
+                <div class="code-line">};</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Utile pour plusieurs lignes de code</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">calculer</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> {</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="keyword">const</span> <span class="variable">somme</span> = <span class="variable">a</span> + <span class="variable">b</span>;</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="keyword">const</span> <span class="variable">produit</span> = <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">somme</span> + <span class="variable">produit</span>;</div>
+                <div class="code-line">};</div>
+            </div>
+            
+            <h3>Return implicite (sans accolades)</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="comment">// Sans accolades → return AUTOMATIQUE</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                <div class="code-line"><span class="comment">// Équivaut à : return a * b;</span></div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Parfait pour une seule expression</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">carre</span> = <span class="variable">x</span> <span class="arrow">=></span> <span class="variable">x</span> * <span class="variable">x</span>;</div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">estPair</span> = <span class="variable">n</span> <span class="arrow">=></span> <span class="variable">n</span> % <span class="number">2</span> === <span class="number">0</span>;</div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">saluer</span> = <span class="variable">nom</span> <span class="arrow">=></span> <span class="string">`Bonjour <span class="variable">${nom}</span>!`</span>;</div>
+            </div>
+            
+            <p class="interactive-hint">👇 Testez les deux syntaxes</p>
+            
+            <div class="interactive-demo">
+                <div class="demo-controls">
+                    <button class="demo-button btn-arrow" onclick="testExplicite()">Return Explicite</button>
+                    <button class="demo-button btn-implicit" onclick="testImplicite()">Return Implicite</button>
+                    <button class="demo-button btn-arrow" onclick="clearReturnDemo()">Effacer</button>
+                </div>
+                
+                <div class="demo-output" id="output-return">
+                    Cliquez sur un bouton pour voir la différence...
+                </div>
+            </div>
+            
+            <div class="visual-guide">
+                <strong>🎯 Règle simple :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                    <li><strong>Une seule expression</strong> → Pas d'accolades, return implicite</li>
+                    <li><strong>Plusieurs lignes</strong> → Accolades + return explicite</li>
+                    <li><strong>Pas de valeur à retourner</strong> → Accolades, pas de return</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Paramètres -->
+        <section class="demo-section">
+            <h2>Syntaxe selon le nombre de paramètres</h2>
+            
+            <h3>0 Paramètre : Parenthèses obligatoires</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="comment">// Aucun paramètre → ( ) obligatoires</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">direHello</span> = () <span class="arrow">=></span> console.log(<span class="string">"Hello!"</span>);</div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">obtenirDate</span> = () <span class="arrow">=></span> <span class="keyword">new</span> Date();</div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">nombreAleatoire</span> = () <span class="arrow">=></span> Math.random();</div>
+            </div>
+            
+            <h3>1 Paramètre : Parenthèses optionnelles</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="comment">// Un seul paramètre → ( ) optionnelles</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">double</span> = <span class="variable">x</span> <span class="arrow">=></span> <span class="variable">x</span> * <span class="number">2</span>;        <span class="comment">// Sans parenthèses ✅</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">double</span> = (<span class="variable">x</span>) <span class="arrow">=></span> <span class="variable">x</span> * <span class="number">2</span>;      <span class="comment">// Avec parenthèses ✅</span></div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Les deux sont valides, mais sans parenthèses est plus courant</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">carre</span> = <span class="variable">n</span> <span class="arrow">=></span> <span class="variable">n</span> * <span class="variable">n</span>;</div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">estMajeur</span> = <span class="variable">age</span> <span class="arrow">=></span> <span class="variable">age</span> >= <span class="number">18</span>;</div>
+            </div>
+            
+            <h3>2+ Paramètres : Parenthèses obligatoires</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="comment">// Plusieurs paramètres → ( ) obligatoires</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">additionner</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> <span class="variable">a</span> + <span class="variable">b</span>;</div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">creerUtilisateur</span> = (<span class="variable">nom</span>, <span class="variable">age</span>) <span class="arrow">=></span> ({ <span class="variable">nom</span>, <span class="variable">age</span> });</div>
+            </div>
+            
+            <p class="interactive-hint">👇 Testez chaque syntaxe</p>
+            
+            <div class="interactive-demo">
+                <div class="demo-controls">
+                    <button class="demo-button btn-param" onclick="testZeroParam()">0 Paramètre</button>
+                    <button class="demo-button btn-param" onclick="testUnParam()">1 Paramètre</button>
+                    <button class="demo-button btn-param" onclick="testDeuxParams()">2+ Paramètres</button>
+                    <button class="demo-button btn-arrow" onclick="clearParamDemo()">Effacer</button>
+                </div>
+                
+                <div class="demo-output" id="output-params">
+                    Cliquez sur un bouton pour voir les exemples...
+                </div>
+            </div>
+        </section>
+        
+        <!-- Exemples Pratiques -->
+        <section class="demo-section">
+            <h2>Exemples pratiques avec arrays</h2>
+            
+            <p>
+                Les arrow functions brillent particulièrement avec les méthodes de tableaux comme 
+                <code>map</code>, <code>filter</code>, <code>forEach</code>.
+            </p>
+            
+            <h3>map() - Transformer un tableau</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">nombres</span> = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Fonction classique (verbeux)</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">doubles1</span> = <span class="variable">nombres</span>.map(<span class="keyword">function</span>(<span class="variable">n</span>) {</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">n</span> * <span class="number">2</span>;</div>
+                <div class="code-line">});</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Arrow function (concis) ✅</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">doubles2</span> = <span class="variable">nombres</span>.map(<span class="variable">n</span> <span class="arrow">=></span> <span class="variable">n</span> * <span class="number">2</span>);</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line">console.log(<span class="variable">doubles2</span>); <span class="comment">// [2, 4, 6, 8, 10]</span></div>
+            </div>
+            
+            <h3>filter() - Filtrer un tableau</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">nombres</span> = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>];</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Garder seulement les nombres pairs</span></div>
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">pairs</span> = <span class="variable">nombres</span>.filter(<span class="variable">n</span> <span class="arrow">=></span> <span class="variable">n</span> % <span class="number">2</span> === <span class="number">0</span>);</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line">console.log(<span class="variable">pairs</span>); <span class="comment">// [2, 4, 6]</span></div>
+            </div>
+            
+            <h3>forEach() - Itérer sur un tableau</h3>
+            
+            <div class="code-block">
+                <div class="code-line"><span class="keyword">const</span> <span class="variable">prenoms</span> = [<span class="string">"Alice"</span>, <span class="string">"Bob"</span>, <span class="string">"Charlie"</span>];</div>
+                <div class="code-line">&nbsp;</div>
+                <div class="code-line"><span class="comment">// Afficher chaque prénom</span></div>
+                <div class="code-line"><span class="variable">prenoms</span>.forEach(<span class="variable">nom</span> <span class="arrow">=></span> console.log(<span class="string">`Bonjour <span class="variable">${nom}</span>!`</span>));</div>
+            </div>
+            
+            <p class="interactive-hint">👇 Testez avec des données réelles</p>
+            
+            <div class="interactive-demo">
+                <div class="demo-controls">
+                    <button class="demo-button btn-implicit" onclick="testMap()">map() - Doubler</button>
+                    <button class="demo-button btn-implicit" onclick="testFilter()">filter() - Pairs</button>
+                    <button class="demo-button btn-implicit" onclick="testForEach()">forEach() - Afficher</button>
+                    <button class="demo-button btn-arrow" onclick="clearArrayDemo()">Effacer</button>
+                </div>
+                
+                <div class="demo-output" id="output-arrays">
+                    Cliquez sur un bouton pour voir les résultats...
+                </div>
+            </div>
+        </section>
+        
+        <!-- Évolution -->
+        <section class="demo-section">
+            <h2>Évolution : De verbeux à ultra-court</h2>
+            
+            <p>
+                Voici comment une fonction peut évoluer vers une syntaxe de plus en plus concise.
+            </p>
+            
+            <div class="evolution-step step-verbose">
+                <strong style="color: var(--classic-color);">Étape 1 : Fonction classique (verbeux)</strong>
+                <div class="code-block" style="margin-top: 15px;">
+                    <div class="code-line"><span class="keyword">function</span> <span class="function-name">multiplier</span>(<span class="variable">a</span>, <span class="variable">b</span>) {</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                    <div class="code-line">}</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; font-size: 2rem; color: var(--arrow-color); margin: 20px 0;">↓</div>
+            
+            <div class="evolution-step step-medium">
+                <strong style="color: var(--param-color);">Étape 2 : Arrow function avec return explicite</strong>
+                <div class="code-block" style="margin-top: 15px;">
+                    <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> {</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                    <div class="code-line">};</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; font-size: 2rem; color: var(--arrow-color); margin: 20px 0;">↓</div>
+            
+            <div class="evolution-step step-short">
+                <strong style="color: var(--implicit-color);">Étape 3 : Return implicite (sans accolades)</strong>
+                <div class="code-block" style="margin-top: 15px;">
+                    <div class="code-line"><span class="keyword">const</span> <span class="variable">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> <span class="variable">a</span> * <span class="variable">b</span>;</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; font-size: 2rem; color: var(--arrow-color); margin: 20px 0;">↓</div>
+            
+            <div class="evolution-step step-ultra">
+                <strong style="color: var(--arrow-color);">Étape 4 : Ultra-court (1 paramètre, sans parenthèses)</strong>
+                <div class="code-block" style="margin-top: 15px;">
+                    <div class="code-line"><span class="keyword">const</span> <span class="variable">double</span> = <span class="variable">x</span> <span class="arrow">=></span> <span class="variable">x</span> * <span class="number">2</span>;</div>
+                </div>
+            </div>
+            
+            <div class="success-box" style="margin-top: 30px;">
+                <strong>✅ Résultat :</strong> De 3 lignes à 1 ligne, tout en restant lisible !
+            </div>
+        </section>
+        
+        <!-- Convertisseur -->
+        <section class="demo-section">
+            <h2>Convertisseur : Classique ⇄ Arrow</h2>
+            
+            <p class="interactive-hint">👇 Convertissez automatiquement vos fonctions</p>
+            
+            <div class="converter">
+                <h3 style="text-align: center; margin-bottom: 20px;">Fonction Classique</h3>
+                <div class="code-block">
+                    <div class="code-line"><span class="keyword">function</span> <span class="function-name">additionner</span>(<span class="variable">a</span>, <span class="variable">b</span>) {</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> <span class="variable">a</span> + <span class="variable">b</span>;</div>
+                    <div class="code-line">}</div>
+                </div>
+                
+                <div class="converter-arrow">↕️</div>
+                
+                <h3 style="text-align: center; margin-bottom: 20px;">Arrow function</h3>
+                <div class="code-block">
+                    <div class="code-line"><span class="keyword">const</span> <span class="variable">additionner</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="arrow">=></span> <span class="variable">a</span> + <span class="variable">b</span>;</div>
+                </div>
+                
+                <div class="success-box" style="margin-top: 20px;">
+                    <strong>✨ Avantage :</strong> Passage de 3 lignes à 1 ligne !
+                </div>
+            </div>
+        </section>
+        
+        <!-- Tableau Comparatif -->
+        <section class="demo-section">
+            <h2>Tableau récapitulatif</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paramètres</th>
+                        <th>Syntaxe Arrow</th>
+                        <th>Exemple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>0 paramètre</strong></td>
+                        <td><code>() => { }</code></td>
+                        <td><code>() => console.log("Hi")</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 paramètre</strong></td>
+                        <td><code>x => { }</code></td>
+                        <td><code>x => x * 2</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2+ paramètres</strong></td>
+                        <td><code>(a, b) => { }</code></td>
+                        <td><code>(a, b) => a + b</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Return explicite</strong></td>
+                        <td><code>() => { return x; }</code></td>
+                        <td><code>(x) => { return x * 2; }</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Return implicite</strong></td>
+                        <td><code>() => x</code></td>
+                        <td><code>x => x * 2</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Plusieurs lignes</strong></td>
+                        <td><code>() => { ... return x; }</code></td>
+                        <td><code>(x) => { const y = x * 2; return y; }</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Bonnes Pratiques -->
+        <section class="demo-section">
+            <h2>Bonnes pratiques</h2>
+            
+            <div class="success-box">
+                <strong>✅ À faire :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                    <li>Utiliser <strong>arrow functions</strong> pour les callbacks courts (map, filter, forEach)</li>
+                    <li>Préférer le <strong>return implicite</strong> pour une seule expression</li>
+                    <li>Omettre les parenthèses pour <strong>un seul paramètre</strong> : <code>x => x * 2</code></li>
+                    <li>Utiliser <code>const</code> pour déclarer les arrow functions</li>
+                    <li>Garder les fonctions courtes et lisibles (< 5 lignes)</li>
+                </ul>
+            </div>
+            
+            <div class="note" style="margin-top: 20px;">
+                <strong>⚠️ À éviter :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                    <li>❌ Arrow functions pour les méthodes d'objets (problème de <code>this</code>)</li>
+                    <li>❌ Arrow functions trop complexes (> 10 lignes → fonction classique)</li>
+                    <li>❌ Oublier les parenthèses avec 2+ paramètres : <code>a, b => a + b</code> ❌</li>
+                    <li>❌ Return implicite avec accolades : <code>x => { x * 2 }</code> (retourne undefined)</li>
+                    <li>❌ Accolades sans return quand on veut retourner : <code>x => { x * 2 }</code></li>
+                </ul>
+            </div>
+            
+            <div class="visual-guide" style="margin-top: 20px;">
+                <strong>📝 Quand utiliser arrow vs classique ?</strong>
+                <table style="width: 100%; margin-top: 15px; background: transparent; box-shadow: none;">
+                    <tr>
+                        <th style="background: var(--arrow-color);">Arrow function ✅</th>
+                        <th style="background: var(--classic-color);">Fonction classique ✅</th>
+                    </tr>
+                    <tr>
+                        <td>Callbacks courts (map, filter)</td>
+                        <td>Méthodes d'objets</td>
+                    </tr>
+                    <tr>
+                        <td>Fonctions simples (1-5 lignes)</td>
+                        <td>Fonctions complexes (> 10 lignes)</td>
+                    </tr>
+                    <tr>
+                        <td>Quand on veut du code concis</td>
+                        <td>Quand on a besoin de <code>this</code></td>
+                    </tr>
+                    <tr>
+                        <td>Code moderne ES6+</td>
+                        <td>Compatibilité ES5</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Récapitulatif -->
+        <section class="demo-section">
+            <h2>Récapitulatif</h2>
+            
+            <div style="display: grid; gap: 12px; margin: 30px 0;">
+                <div style="padding: 18px; background: var(--arrow-color); color: white; border-radius: 8px;">
+                    <strong style="font-size: 1.2rem;">Syntaxe</strong> : <code style="color: white;">() => { }</code>, <code style="color: white;">x => x * 2</code>, <code style="color: white;">(a, b) => a + b</code>
+                </div>
+                <div style="padding: 18px; background: var(--implicit-color); color: white; border-radius: 8px;">
+                    <strong style="font-size: 1.2rem;">Return implicite</strong> : Sans <code style="color: white;">{ }</code> ni <code style="color: white;">return</code> pour une expression
+                </div>
+                <div style="padding: 18px; background: var(--param-color); color: white; border-radius: 8px;">
+                    <strong style="font-size: 1.2rem;">Parenthèses</strong> : Optionnelles pour 1 paramètre, obligatoires pour 0 ou 2+
+                </div>
+                <div style="padding: 18px; background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%); color: white; border-radius: 8px;">
+                    <strong style="font-size: 1.2rem;">Usage</strong> : Parfait pour callbacks, map, filter, forEach
+                </div>
+            </div>
+            
+            <div class="success-box">
+                <strong>🚀 Pour la formation DWWM :</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Maîtriser la syntaxe <code>=></code> sous toutes ses formes</li>
+                    <li>Comprendre <strong>return implicite</strong> vs <strong>return explicite</strong></li>
+                    <li>Savoir quand omettre les parenthèses (1 paramètre uniquement)</li>
+                    <li>Utiliser arrow functions avec <strong>map, filter, forEach</strong></li>
+                    <li>Préférer arrow functions pour le code moderne et concis</li>
+                    <li>Attention : <code>x => { x * 2 }</code> ne retourne rien (oubli du return)</li>
+                    <li>Toujours déclarer avec <code>const</code> : <code>const f = () => { }</code></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="page-footer">
+        <p>&copy; 2026 <a href="https://www.mode83.fr" rel="noopener" aria-label="Site web MODE 83">MODE 83</a> - Centre de formation numérique à Draguignan</p>
+        <p>Formation DWWM - Développement Web</p>
+    </footer>
+    
+    <script>
+        // Arrow Functions Examples
+        const multiplier = (a, b) => a * b;
+        const double = x => x * 2;
+        const direHello = () => console.log("Hello!");
+        
+        // Return Demos
+        function testExplicite() {
+            const output = document.getElementById('output-return');
+            const code1 = `const multiplier = (a, b) => {
+  return a * b; // return OBLIGATOIRE
+};`;
+            
+            output.innerHTML = `
+                <span style="color: var(--arrow-color);">✅ Return Explicite (avec accolades) :</span><br><br>
+                ${code1.replace(/\n/g, '<br>')}<br><br>
+                multiplier(4, 5) = <strong style="color: var(--arrow-color); font-size: 1.3rem;">${multiplier(4, 5)}</strong><br><br>
+                <span style="color: var(--text-medium);">→ Avec { }, le return est nécessaire</span><br>
+                <span style="color: var(--text-medium);">→ Utile pour plusieurs lignes de code</span>
+            `;
+        }
+        
+        function testImplicite() {
+            const output = document.getElementById('output-return');
+            const code2 = `const multiplier = (a, b) => a * b;
+// Équivaut à : return a * b;`;
+            
+            output.innerHTML = `
+                <span style="color: var(--implicit-color);">✅ Return Implicite (sans accolades) :</span><br><br>
+                ${code2.replace(/\n/g, '<br>')}<br><br>
+                multiplier(4, 5) = <strong style="color: var(--implicit-color); font-size: 1.3rem;">${multiplier(4, 5)}</strong><br><br>
+                <span style="color: var(--implicit-color);">→ Sans { }, return automatique</span><br>
+                <span style="color: var(--implicit-color);">→ Plus concis pour une seule expression ✨</span>
+            `;
+        }
+        
+        function clearReturnDemo() {
+            document.getElementById('output-return').innerHTML = 'Démo effacée. Cliquez sur un bouton pour recommencer.';
+        }
+        
+        // Params Demos
+        function testZeroParam() {
+            const output = document.getElementById('output-params');
+            const direHello = () => "Hello!";
+            const obtenirDate = () => new Date().toLocaleDateString('fr-FR');
+            
+            output.innerHTML = `
+                <span style="color: var(--param-color);">✅ Aucun Paramètre → ( ) obligatoires :</span><br><br>
+                const direHello = () => "Hello!";<br>
+                direHello() = <strong style="color: var(--param-color);">"${direHello()}"</strong><br><br>
+                const obtenirDate = () => new Date();<br>
+                obtenirDate() = <strong style="color: var(--param-color);">"${obtenirDate()}"</strong><br><br>
+                <span style="color: var(--param-color);">→ Parenthèses vides ( ) sont OBLIGATOIRES</span>
+            `;
+        }
+        
+        function testUnParam() {
+            const output = document.getElementById('output-params');
+            const double1 = x => x * 2;
+            const double2 = (x) => x * 2;
+            
+            output.innerHTML = `
+                <span style="color: var(--param-color);">✅ Un Paramètre → ( ) optionnelles :</span><br><br>
+                <strong>Sans parenthèses (plus courant) :</strong><br>
+                const double = x => x * 2;<br>
+                double(10) = <strong style="color: var(--param-color);">${double1(10)}</strong><br><br>
+                <strong>Avec parenthèses (aussi valide) :</strong><br>
+                const double = (x) => x * 2;<br>
+                double(10) = <strong style="color: var(--param-color);">${double2(10)}</strong><br><br>
+                <span style="color: var(--param-color);">→ Les deux syntaxes fonctionnent !</span>
+            `;
+        }
+        
+        function testDeuxParams() {
+            const output = document.getElementById('output-params');
+            const additionner = (a, b) => a + b;
+            const multiplier = (a, b) => a * b;
+            
+            output.innerHTML = `
+                <span style="color: var(--param-color);">✅ Plusieurs Paramètres → ( ) obligatoires :</span><br><br>
+                const additionner = (a, b) => a + b;<br>
+                additionner(5, 3) = <strong style="color: var(--param-color);">${additionner(5, 3)}</strong><br><br>
+                const multiplier = (a, b) => a * b;<br>
+                multiplier(4, 5) = <strong style="color: var(--param-color);">${multiplier(4, 5)}</strong><br><br>
+                <span style="color: var(--param-color);">→ Parenthèses ( ) sont OBLIGATOIRES pour 2+ paramètres</span>
+            `;
+        }
+        
+        function clearParamDemo() {
+            document.getElementById('output-params').innerHTML = 'Démo effacée. Cliquez sur un bouton pour recommencer.';
+        }
+        
+        // Array Methods Demos
+        function testMap() {
+            const output = document.getElementById('output-arrays');
+            const nombres = [1, 2, 3, 4, 5];
+            const doubles = nombres.map(n => n * 2);
+            
+            output.innerHTML = `
+                <span style="color: var(--implicit-color);">✅ map() - Transformer chaque élément :</span><br><br>
+                const nombres = [${nombres.join(', ')}];<br><br>
+                <strong>Fonction classique (verbeux) :</strong><br>
+                nombres.map(function(n) {<br>
+                &nbsp;&nbsp;return n * 2;<br>
+                });<br><br>
+                <strong>Arrow function (concis) ✨ :</strong><br>
+                const doubles = nombres.map(n => n * 2);<br><br>
+                <strong style="color: var(--implicit-color); font-size: 1.3rem;">→ [${doubles.join(', ')}]</strong>
+            `;
+        }
+        
+        function testFilter() {
+            const output = document.getElementById('output-arrays');
+            const nombres = [1, 2, 3, 4, 5, 6, 7, 8];
+            const pairs = nombres.filter(n => n % 2 === 0);
+            
+            output.innerHTML = `
+                <span style="color: var(--implicit-color);">✅ filter() - Garder seulement certains éléments :</span><br><br>
+                const nombres = [${nombres.join(', ')}];<br><br>
+                <strong>Garder seulement les nombres pairs :</strong><br>
+                const pairs = nombres.filter(n => n % 2 === 0);<br><br>
+                <strong style="color: var(--implicit-color); font-size: 1.3rem;">→ [${pairs.join(', ')}]</strong><br><br>
+                <span style="color: var(--implicit-color);">Résultat : seuls les nombres pairs sont gardés !</span>
+            `;
+        }
+        
+        function testForEach() {
+            const output = document.getElementById('output-arrays');
+            const prenoms = ["Alice", "Bob", "Charlie"];
+            let messages = [];
+            prenoms.forEach(nom => messages.push(`Bonjour ${nom}!`));
+            
+            output.innerHTML = `
+                <span style="color: var(--implicit-color);">✅ forEach() - Itérer sur chaque élément :</span><br><br>
+                const prenoms = ["${prenoms.join('", "')}"];<br><br>
+                prenoms.forEach(nom => console.log(\`Bonjour \${nom}!\`));<br><br>
+                <strong>Affichage :</strong><br>
+                ${messages.map(m => `→ ${m}`).join('<br>')}<br><br>
+                <span style="color: var(--implicit-color);">forEach parcourt chaque élément du tableau</span>
+            `;
+        }
+        
+        function clearArrayDemo() {
+            document.getElementById('output-arrays').innerHTML = 'Démo effacée. Cliquez sur un bouton pour recommencer.';
+        }
+    </script>
+</body>
+</html>
